@@ -28,7 +28,7 @@ export const POST: RequestHandler = async ({ request }) => {
     
     if (!data.name || !data.email || !data.subject || !data.message) {
       return json(
-        { error: 'Name, Email, Betreff und Message sind Pflichtfelder' }, 
+        { error: 'Name, email, subject and message are required fields' },
         { status: 400 }
       );
     }
@@ -36,7 +36,7 @@ export const POST: RequestHandler = async ({ request }) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(data.email)) {
       return json(
-        { error: 'Ungültige Email-Adresse' }, 
+        { error: 'Invalid email address' },
         { status: 400 }
       );
     }

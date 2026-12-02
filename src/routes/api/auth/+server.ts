@@ -7,14 +7,14 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
   
   if (!data.username || !data.password) {
     return json(
-      { error: 'Username und password sind nicht angegeben' }, 
+      { error: 'Username and password are required' },
       { status: 400 }
     );
   }
 
   if (!(login(data.username, data.password))) {
     return json(
-      { error: 'Username oder password ist falsch' }, 
+      { error: 'Invalid username or password' },
       { status: 401 }
     );
   }

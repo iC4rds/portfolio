@@ -35,11 +35,6 @@
       });
       
       if (response.ok) {
-        const data = await response.json();
-        if (data.token) {
-          localStorage.setItem('auth-token', data.token);
-        }
-        
         isOpen = false;
         onLogin();
       } else {

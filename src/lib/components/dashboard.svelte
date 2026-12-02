@@ -1,7 +1,8 @@
 <script lang="ts">
   import { writable } from 'svelte/store';
+  import { onMount } from 'svelte';
   import LoginModal from './login.svelte';
-  
+
   type Message = {
     name: string;
     email: string;
@@ -9,13 +10,19 @@
     message: string;
     createdAt: string | Date;
   };
+
+  let { authenticated = false }: { authenticated: boolean } = $props();
   
   let messages = writable<Message[]>([]);
   let loading = writable(true);
   let error = writable<string | null>(null);
-  let isAuthenticated = $state(false);
-  let showLoginModal = $state(true);
-  
+  let isAuthenticated = $state(authenticated);
+  let showLoginModal = $state(!authenticated);
+
+  onMount(() => {
+    if (authenticated) loadMessages();
+  });
+
   async function loadMessages() {
     try {
       $loading = true;

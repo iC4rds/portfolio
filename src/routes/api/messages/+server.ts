@@ -4,7 +4,11 @@ import { messages } from '$lib/server/db/schema';
 import type { RequestHandler } from './$types';
 import { desc } from 'drizzle-orm';
 
-export const GET: RequestHandler = async () => {
+export const GET: RequestHandler = async ({ locals }) => {
+  if (!locals.authenticated) {
+    return json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const allMessages = await db
       .select()

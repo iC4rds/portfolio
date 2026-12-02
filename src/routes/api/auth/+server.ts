@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { env } from '$env/dynamic/private';
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, cookies }) => {
   const data = await request.json();
   
   if (!data.username || !data.password) {
@@ -19,8 +19,13 @@ export const POST: RequestHandler = async ({ request }) => {
     );
   }
   
-  console.log(`User ${data.username} logged in successfully`);
-  return json("Login erfolgreich", { status: 201 });
+  cookies.set('session', 'authenticated', {
+    path: '/',
+    httpOnly: true,
+    sameSite: 'strict',
+    maxAge: 60 * 60 * 8
+  });
+  return json({ message: "Login successful" }, { status: 200 });
 };
 
 const login = (username: string, password: string): boolean => {
